@@ -28,7 +28,7 @@ export function TwentyFieldLink({
     staleTime: Infinity,
   });
 
-  const baseUrl = (meta?.baseUrl || "https://twenty.inferencesaver.com").replace(/\/$/, "");
+  const baseUrl = (meta?.baseUrl || "https://twenty.listeningkit.com").replace(/\/$/, "");
   const plural = meta?.object?.plural || objectName;
   const href = fieldName
     ? `${baseUrl}/settings/objects/${plural}/${fieldName}`

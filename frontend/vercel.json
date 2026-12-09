@@ -27,7 +27,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'self' https://twenty.inferencesaver.com https://*.vercel.app;"
+          "value": "frame-ancestors 'self' https://twenty.listeningkit.com https://*.vercel.app;"
         },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }

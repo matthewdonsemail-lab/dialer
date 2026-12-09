@@ -29,7 +29,7 @@ type VercelRes = {
   json: (body: any) => void;
 };
 
-const TWENTY_BASE = (process.env.TWENTY_BASE_URL || "https://twenty.inferencesaver.com").replace(/\/$/, "");
+const TWENTY_BASE = (process.env.TWENTY_BASE_URL || "https://twenty.listeningkit.com").replace(/\/$/, "");
 const TWENTY_KEY = process.env.TWENTY_API_KEY || "";
 const HOOK_TOKEN = process.env.TELNYX_WEBHOOK_TOKEN || "";
 // Single AI key (OpenAI-compatible). When set, transcription webhooks also

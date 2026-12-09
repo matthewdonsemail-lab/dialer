@@ -38,6 +38,32 @@ uses `TWENTY_BASIC_USER` and `TWENTY_BASIC_PASSWORD` for discovery and
 introspection, which remain guarded. The OAuth client is public PKCE:
 `token_endpoint_auth_method: none`, with no client secret.
 
+## November 2026: move to twenty.listeningkit.com (node02)
+
+The legacy Twenty (`twenty.inferencesaver.com`, node01) went down: discovery
+returned Cloudflare `502` even with valid Basic Auth, so `/api/oauth/config`
+returned `502` and sign-in could not start. The dialer now targets
+ListeningKit's Twenty on node02 (`twenty.listeningkit.com`).
+
+node02's auth-guard (`/home/deepman/services/listeningkit-twenty/auth-guard.nginx.conf`)
+originally put Basic Auth on every path and blanked every `Authorization`
+header upstream. That breaks the dialer twice: the backend's Bearer API key
+never reaches `/rest`, `/graphql` or `/metadata`, and `/authorize` and
+`/oauth/token` stay behind the Basic login. The guard needs the same shape
+node01 had:
+
+- a `map $http_authorization $upstream_authorization` that drops only `Basic`;
+- `auth_basic off` on `^/(rest|graphql|metadata)(/|$)`, passing
+  `$upstream_authorization`;
+- `auth_basic off` on `= /authorize` and `= /oauth/token`;
+- discovery, registration, introspection and the Twenty UI stay guarded.
+
+The OAuth client "ListeningKit Dialer" is registered on node02 as a public
+PKCE client with callbacks `https://dialer.listeningkit.com/callback` and
+`http://localhost:5173/callback`. Production `TWENTY_BASE_URL`,
+`TWENTY_API_KEY`, `TWENTY_OAUTH_CLIENT_ID`, `TWENTY_BASIC_USER` and
+`TWENTY_BASIC_PASSWORD` must all be node02's values.
+
 ## Incident timeline and root causes
 
 The failures were separate and sequential. Fixing one exposed the next; they

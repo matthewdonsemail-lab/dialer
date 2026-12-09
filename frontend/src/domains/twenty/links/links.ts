@@ -8,7 +8,7 @@ import { api } from "@/domains/api/client";
  *   /settings/objects/<namePlural>     the object's data model settings
  */
 
-const FALLBACK_BASE_URL = "https://twenty.inferencesaver.com";
+const FALLBACK_BASE_URL = "https://twenty.listeningkit.com";
 
 /** The workspace address, read once from the backend's Twenty metadata route. */
 export function useTwentyBaseUrl(): string {
