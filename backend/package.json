@@ -20,7 +20,7 @@
     "hono": "^4.6.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.4.0",
-    "papaparse": "^5.4.1",
+    "papaparse": "^5.7.2",
     "telnyx": "^7.21.0",
     "uuid": "^11.0.0"
   },
