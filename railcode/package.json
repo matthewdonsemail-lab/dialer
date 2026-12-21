@@ -18,7 +18,7 @@
     "clsx": "^2.1.1",
     "hono": "^4.6.0",
     "lucide-react": "^0.445.0",
-    "papaparse": "^5.5.4",
+    "papaparse": "^5.7.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.6.0",
